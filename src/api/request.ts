@@ -1,4 +1,5 @@
 import axios from 'axios';
+import {message} from "antd";
 
 
 const envURL: { [key: string]: string } = {
@@ -6,6 +7,7 @@ const envURL: { [key: string]: string } = {
     "pre": "http://127.0.0.1:8001",
     "pro": "http://127.0.0.1:8002",
 }
+
 
 // 创建 Axios 实例
 const request = axios.create({
@@ -36,30 +38,34 @@ request.interceptors.request.use(
 );
 
 // --------------- 响应拦截器（响应返回后处理）---------------
-request.interceptors.response.use(
-    (response) => {
-        // 只返回响应体（简化组件中使用）
+request.interceptors.response.use((response) => {
+        if (response.data.code !== 200) {
+            console.log(111,response.data.message)
+            message.error(response.data.message || '操作失败').then()
+        }
         return response.data;
-    },
-    (error) => {
-        // 统一处理错误（如 401、403、500）
+    }, (error) => {
+        // 网络错误或 HTTP 状态码非 2xx
         const status = error.response?.status;
+        let msg = '请求失败';
+
         switch (status) {
             case 401:
-                // 未授权：清除 Token，跳转到登录页
                 localStorage.removeItem('token');
                 window.location.href = '/login';
+                msg = '登录已过期，请重新登录';
                 break;
             case 403:
-                alert('无权限访问');
+                msg = '无权限访问';
                 break;
             case 500:
-                alert('服务器内部错误');
+                msg = '服务器内部错误';
                 break;
             default:
-          console.log(error)
-                // alert('请求失败：' + (error.response?.data?.message || error.message));
+                msg = error.response?.data?.message || error.message || '未知错误';
         }
+
+        message.error(msg).then();
         return Promise.reject(error);
     }
 );
