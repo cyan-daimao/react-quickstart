@@ -1,6 +1,7 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import type {TableProps} from 'antd';
 import {Flex, Form, Input, Select, Space, Table, Tag} from 'antd';
+import {listEmployees} from "../../../api/employeeApi.ts";
 
 interface DataType {
     key: string;
@@ -85,6 +86,17 @@ const data: DataType[] = [
 
 const App: React.FC = () => {
     const [form] = Form.useForm();
+    const [employees, setEmployees] = useState([]);
+
+    //组件挂载时调用
+    useEffect(()=>{
+        //查询员工列表
+        listEmployees().then(res => {
+            console.log(123,res)
+        })
+    })
+
+
     return (
         <div style={{width: '100%'}}>
             <Form.Item label="库">

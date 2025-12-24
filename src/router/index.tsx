@@ -1,25 +1,32 @@
-import {createBrowserRouter, Navigate} from "react-router-dom";
+import {createBrowserRouter} from "react-router-dom";
 import React from 'react'
 
-const Home = React.lazy(() => import((`@/pages/home/index.tsx`)))
-const Namespace = React.lazy(() => import((`@/pages/namespace/index.tsx`)))
+const Index = React.lazy(() => import((`@/pages/index.tsx`)))
+const Employee = React.lazy(() => import((`@/pages/employee/index.tsx`)))
+const Employees = React.lazy(() => import((`@/pages/employee/employees/index.tsx`)))
+
 const routes = createBrowserRouter([
     {
         path: '/',
-        element: <Navigate to={'/home'} replace/>
-    }, {
-        path: "/home",
-        element: <Home/>,
+        element: <Index/>,
         children: [
             {
-                path: "namespace",
-                element: <Namespace/>
+                path: "employee",
+                element: <Employee/>,
+                children: [
+                    {
+                        path: "employees",
+                        element: <Employees/>
+                    }
+                ]
             }
         ]
-    }, {
+    },
+    {
         path: "/about",
         element: <div>About</div>
-    }, {
+    },
+    {
         path: "*",
         element: <div>页面不存在</div>
     }

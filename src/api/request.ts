@@ -1,9 +1,16 @@
 import axios from 'axios';
 
+
+const envURL: { [key: string]: string } = {
+    "dev": "http://127.0.0.1:8000",
+    "pre": "http://127.0.0.1:8001",
+    "pro": "http://127.0.0.1:8002",
+}
+
 // 创建 Axios 实例
 const request = axios.create({
     // 基础 URL（拼接在接口路径前）
-    baseURL: process.env.REACT_APP_API_BASE_URL || 'https://jsonplaceholder.typicode.com',
+    baseURL: envURL[import.meta.env.MODE] || 'http://localhost:8080',
     // 请求超时时间
     timeout: 10000,
     // 统一请求头
@@ -50,7 +57,8 @@ request.interceptors.response.use(
                 alert('服务器内部错误');
                 break;
             default:
-                alert('请求失败：' + (error.response?.data?.message || error.message));
+          console.log(error)
+                // alert('请求失败：' + (error.response?.data?.message || error.message));
         }
         return Promise.reject(error);
     }

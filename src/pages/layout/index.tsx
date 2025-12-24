@@ -1,49 +1,63 @@
-import React, {useState} from 'react';
-import {MenuFoldOutlined, MenuUnfoldOutlined,} from '@ant-design/icons';
-import {Button, Layout, theme} from 'antd';
-import Logo from "../layout/logo";
-import Menu from "./menu";
+import React from 'react';
+import {Layout, Menu, MenuProps, theme} from 'antd';
+import Logo from "./logo";
 import {Outlet} from "react-router-dom";
 
-const {Header, Sider, Content} = Layout;
+const {Header, Content, Footer} = Layout;
+
+const items: MenuProps['items'] = [
+    {
+        label: <a href={'/employee'}>员工系统</a>,
+        key: '1',
+    },
+    {
+        label: '审批系统',
+        key: '2',
+    },
+    {
+        label: '权限系统',
+        key: '3',
+    }
+]
 
 const App: React.FC = () => {
-    const [collapsed, setCollapsed] = useState(false);
+
     const {
         token: {colorBgContainer, borderRadiusLG},
     } = theme.useToken();
 
     return (
-        <Layout style={{minHeight: '100vh'}}>
-            <Sider trigger={null} collapsible collapsed={collapsed}>
-                <Logo/>
-                <Menu/>
-            </Sider>
-            <Layout>
-                <Header style={{padding: 0, background: colorBgContainer}}>
-                    <Button
-                        type="text"
-                        icon={collapsed ? <MenuUnfoldOutlined/> : <MenuFoldOutlined/>}
-                        onClick={() => setCollapsed(!collapsed)}
-                        style={{
-                            fontSize: '16px',
-                            width: 64,
-                            height: 64,
-                        }}
-                    />
-                </Header>
-                <Content
+        <Layout style={{minHeight: '100vh', display: 'flex', flexDirection: 'column'}}>
+            <Header style={{display: 'flex', alignItems: 'center', background: "#fff", color: '#333', flexShrink: 0}}>
+                <div style={{background: "#fff"}}>
+                    <Logo/>
+                </div>
+                <Menu
+                    theme="light"
+                    mode="horizontal"
+                    defaultSelectedKeys={['1']}
+                    items={items}
+                    style={{flex: 1, minWidth: 0, marginLeft: 24}}
+                />
+            </Header>
+            <Content style={{flex: 1, overflow: 'hidden', display: 'flex', flexDirection: 'column'}}>
+                <div
                     style={{
-                        margin: '24px 16px',
-                        padding: 24,
-                        minHeight: 280,
                         background: colorBgContainer,
+                        flex: 1,
+                        padding: 24,
                         borderRadius: borderRadiusLG,
+                        boxSizing: 'border-box',
+                        display: 'flex',
                     }}
                 >
                     <Outlet/>
-                </Content>
-            </Layout>
+                </div>
+            </Content>
+            <Footer style={{textAlign: 'center', flexShrink: 0, padding: '8px 16px',}}>
+                DATA-CENTER ©{new Date().getFullYear()} Created by cyan
+            </Footer>
+
         </Layout>
     );
 };

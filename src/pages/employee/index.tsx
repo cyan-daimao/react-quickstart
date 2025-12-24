@@ -9,17 +9,17 @@ const {Sider} = Layout;
 
 const items: MenuProps['items'] = [
     {
-        label: <a href={'/dataman/meta'}>元数据</a>,
+        label: <a href={'/employee/employees'}>员工服务</a>,
         key: '1',
         icon: <LaptopOutlined/>,
     },
     {
-        label: '数据工厂',
+        label: '部门系统',
         key: '2',
         icon: <UserOutlined/>,
         children: [
             {
-                label: '数据同步',
+                label: '部门列表',
                 key: '3',
             }
         ]
